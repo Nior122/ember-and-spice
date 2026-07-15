@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight: #0f1729;
+  --color-midnight-light: #1a2340;
+  --color-slate-dark: #252d3f;
+  --color-ember: #d4622a;
+  --color-ember-dark: #b8521f;
+  --color-ember-glow: #e8733a;
+  --color-teal: #4a9e8e;
+  --color-teal-light: #6bb5a7;
+  --color-gold: #c9a84c;
+  --color-ivory: #f8f5f0;
+  --color-cream: #efe9df;
+  --color-charcoal: #2c2c2c;
+  --color-warm-gray: #7a7268;
+  --color-rose: #c4707a;
+  --color-paprika: #a83228;
+  --color-smoke: #1a1714;
+  --color-sand: #f5ebe0;
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "DM Sans", system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-midnight);
+    color: var(--color-ivory);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+
+  ::selection {
+    background-color: var(--color-ember);
+    color: white;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-midnight);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-midnight-light);
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ember);
+  }
+}
+
+@layer components {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .text-gradient-ember {
+    background: linear-gradient(135deg, var(--color-ember) 0%, var(--color-gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-teal {
+    background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-teal-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .skeleton-pulse {
+    background: linear-gradient(90deg, var(--color-midnight-light) 25%, var(--color-slate-dark) 50%, var(--color-midnight-light) 75%);
+    background-size: 200% 100%;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  .grain-overlay {
+    position: relative;
+  }
+
+  .grain-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  }
+
+  .editorial-rule {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-ember) 0%, transparent 100%);
+  }
+
+  .hover-sweep {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hover-sweep::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-ember) 0%, var(--color-ember-dark) 100%);
+    transform: translateX(-101%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 0;
+  }
+
+  .hover-sweep:hover::after {
+    transform: translateX(0);
+  }
+
+  .hover-sweep > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .magnetic-btn {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .line-reveal {
+    clip-path: inset(0 100% 0 0);
+    animation: lineReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .curtain-reveal {
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .curtain-reveal.revealed {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { background-position: 200% 0; }
+  50% { background-position: -200% 0; }
+}
+
+@keyframes lineReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0% 0 0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
